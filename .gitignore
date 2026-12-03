@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials/
+private/
+raw/
+recordings/raw/
+node_modules/
+.DS_Store
+Thumbs.db
