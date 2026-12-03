@@ -1,0 +1,23 @@
+digraph invoice {
+  graph [rankdir=LR, bgcolor="#f8fafc", pad=0.25, nodesep=0.36, ranksep=0.52, fontname="DejaVu Sans", fontsize=16, labelloc=t, label="  INTELLIGENT INVOICE PROCESSOR | ROUTING OVERVIEW  ", fontcolor="#0f172a"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#cbd5e1", penwidth=1.4, fontname="DejaVu Sans", fontsize=11, fontcolor="#0f172a", margin="0.15,0.10"];
+  edge [color="#64748b", fontcolor="#334155", fontname="DejaVu Sans", fontsize=9, penwidth=1.4, arrowsize=.7];
+  gmail [label="Gmail\nInvoice PDF"];
+  pdf [label="Extract PDF text"];
+  gemini [label="Gemini\nStructure 8 fields", color="#2563eb", fillcolor="#eff6ff"];
+  js [label="JavaScript\nValidate dates & totals", color="#2563eb", fillcolor="#eff6ff"];
+  dup [label="Sheets lookup\nInvoice number + supplier"];
+  review [label="Review Queue\nRetain validation errors", color="#b45309", fillcolor="#fffbeb"];
+  duplicate [label="Duplicates\nLog repeated invoice", color="#b45309", fillcolor="#fffbeb"];
+  restore [label="Restore original PDF"];
+  drive [label="Google Drive\nValidated archive", color="#047857", fillcolor="#ecfdf5"];
+  ledger [label="Invoices\nAppend row + PDF link", color="#047857", fillcolor="#ecfdf5"];
+  gmail -> pdf -> gemini -> js;
+  js -> dup [label="valid"];
+  js -> review [label="needs review"];
+  dup -> duplicate [label="match"];
+  dup -> restore [label="no match"];
+  restore -> drive -> ledger;
+  {rank=same; dup; review}
+  {rank=same; duplicate; restore}
+}
