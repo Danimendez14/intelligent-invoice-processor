@@ -12,7 +12,7 @@ A local n8n workflow that turns invoice PDFs into structured records. Gemini ext
 | Duplicate | The invoice number and supplier name match an existing row | Write a record to **Duplicates** without adding another main invoice or uploading a PDF on that branch. |
 | Manual review | Required data, formats, or arithmetic fail validation | Add the extracted record and review reason to **Review Queue**. No validated row is written. |
 
-The table describes the export's wiring, not a claim that all integrations have been exercised together. **11 offline checks passed**, and an import/re-export in n8n 2.49.9 preserved all 15 nodes and the connection graph without activating the workflow. See [test results](tests/RESULTS.md) and the [live verification checklist](docs/verification.md).
+The table describes the export's wiring, not a claim that all integrations have been exercised together. **11 offline checks passed**, and an import/re-export in n8n 2.49.9 preserved all 15 nodes and the connection graph without activating the workflow. Read-only inspection of saved local runs verified valid and duplicate routing. See [test results](tests/RESULTS.md) for the evidence and its limits, or use the [verification checklist](docs/verification.md) to reproduce it.
 
 ## Architecture
 
@@ -38,7 +38,7 @@ See [architecture and design trade-offs](docs/architecture.md) for the data cont
 1. Start a separate local n8n instance with Docker, or use an existing **test** instance. See [installation and configuration](docs/setup.md).
 2. Import the [sanitized workflow](workflow/intelligent-invoice-processor.json). Leave it unpublished and select your own credentials, spreadsheet tabs, and Drive folder.
 3. Use the [fictional invoice PDFs](samples/) and follow the [manual verification runbook](docs/verification.md). No test requires sending email from the workflow.
-4. For screenshots and a demo, use the [evidence plan](media/). Do not record private accounts, real invoices, tokens, or resource identifiers.
+4. See [authentic screenshots and the captioned walkthrough](media/) for the saved valid and duplicate executions.
 
 ## Technologies
 
