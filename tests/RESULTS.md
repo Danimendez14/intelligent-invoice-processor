@@ -30,6 +30,15 @@ The sample PDFs were also inspected using Poppler `pdftotext`. The supplier, inv
 
 Imported one workflow into a disposable n8n 2.49.9 instance using the official CLI. Re-export confirmed all 15 nodes, the same connection graph, no credential bindings, and inactive status. This is an import check only. No trigger or Google/Gemini node was executed in that instance.
 
+## Verified from saved local n8n executions
+
+The original workflow was inspected read-only. No new execution was triggered.
+
+| Saved run | Observed evidence | Limit |
+| --- | --- | --- |
+| Valid synthetic invoice, INV-2026-003 | Gemini output contained subtotal USD 450.00, tax USD 58.50, and total USD 508.50; JavaScript emitted `VALID` with no errors. The Drive node returned the PDF and the validated Sheets append returned a populated `pdf_link` whose file identifier matched the upload result. | This records node outputs, not automatic polling, production readiness, or public link access. |
+| Duplicate path | The execution reached the Duplicates append, while the Drive upload and Invoices append did not execute. | A single saved branch execution does not establish concurrent deduplication or exactly-once behavior. |
+
 ## Earlier manual runs reported by the project author
 
 These are first-hand reports from isolated, step-by-step checks on the original local workflow. They were not independently reproduced for this repository and are not proof that the sanitized export runs end to end.
@@ -42,6 +51,6 @@ These are first-hand reports from isolated, step-by-step checks on the original 
 
 ## Not yet verified
 
-The imported copy did not exercise Gmail polling, PDF extraction, Gemini, OAuth, Sheets or Drive. The routing and link checks above are structural, not evidence of a duplicate row, an uploaded file, or a supported credential configuration. Full unattended end-to-end execution is pending.
+The cloud-imported copy did not exercise Gmail polling, PDF extraction, Gemini, OAuth, Sheets or Drive. The routing and link checks above are structural, not evidence of a duplicate row, an uploaded file, or a supported credential configuration. Full unattended end-to-end execution is pending.
 
 For a live check, use a separate inactive workflow copy, synthetic inputs, a dedicated test workbook and Drive folder, and controlled manual executions. Verify the first nonduplicate appears once in `Invoices` with a working `pdf_link`; a repeat with the same supplier and invoice number adds only a `Duplicates` row; and the mismatched invoice adds only a `Review Queue` row. Check the Drive folder after each run. Do not activate the original workflow to collect evidence.
