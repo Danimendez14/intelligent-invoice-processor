@@ -1,0 +1,20 @@
+name: invoice-processor-portfolio
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:?Set N8N_VERSION in .env}
+    ports:
+      - "127.0.0.1:${N8N_LOCAL_PORT:-5679}:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      N8N_EDITOR_BASE_URL: "http://localhost:${N8N_LOCAL_PORT:-5679}"
+      WEBHOOK_URL: "http://localhost:${N8N_LOCAL_PORT:-5679}/"
+      TZ: "${TIMEZONE:-UTC}"
+      GENERIC_TIMEZONE: "${TIMEZONE:-UTC}"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_RUNNERS_ENABLED: "true"
+    volumes:
+      - n8n_data:/home/node/.n8n
+volumes:
+  n8n_data:
