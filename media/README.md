@@ -1,6 +1,19 @@
 # Demo media
 
-Authentic screenshots and the edited video are pending access to the local n8n setup or a recording from a safely isolated demo. This directory does not contain simulated evidence. See [verification](../docs/verification.md) and the [storyboard and English captions](storyboard.md).
+The **2:02 captioned walkthrough** is assembled from eight authentic, redacted screenshots of the original n8n editor and saved executions. It is not live footage of a new run. The Drive and Sheets screens show saved n8n node outputs, not direct Google Drive or Google Sheets UI.
+
+| Screenshot | What it shows |
+| --- | --- |
+| [Workflow canvas](01-workflow.png) | Complete original workflow and all three routes |
+| [Gemini extraction](02-extraction.png) | Actual structured output for synthetic invoice INV-2026-003 |
+| [JavaScript validation](03-validation.png) | Actual validator and `VALID` output |
+| [Duplicate execution](04-duplicate-execution.png) | Stored run reached duplicate append but skipped Drive and the main ledger |
+| [Valid execution](05-valid-execution.png) | Stored run reached Drive upload and validated Sheets append |
+| [Drive node result](06-drive-result.png) | The uploaded synthetic PDF and PDF MIME type; private identifiers masked |
+| [Validated Sheets node result](07-validated-sheet.png) | Validated record and masked source link |
+| [Duplicate Sheets node result](08-duplicate-log.png) | `DUPLICATE` output for the same invoice and supplier |
+
+Watch the [walkthrough MP4](intelligent-invoice-processor-walkthrough.mp4). See [verified results](../tests/RESULTS.md) for the distinction between these screenshots, prior author-reported manual review, and the untested automatic trigger. The [storyboard](storyboard.md) describes a future live recording.
 
 ## Capture checklist
 
