@@ -4,7 +4,7 @@
 
 - **Export inspection:** the supplied workflow was inactive. Its node graph shows how messages are routed; it does not establish that Gmail, Gemini, Sheets, or Drive calls succeed.
 - **Offline tests:** see the repository test suite and its actual output. Passing local checks does not verify any live Google service, trigger polling, or spreadsheet write.
-- **Manual integration evidence:** record the date, n8n version, test case, observed route and outputs from an isolated demo run. The original workflow has [author-reported manual branch results](../tests/RESULTS.md#earlier-manual-runs-reported-by-the-project-author); the imported demo copy has not been manually verified and has no recorded evidence yet.
+- **Manual integration evidence:** record the date, n8n version, test case, observed route and outputs from an isolated demo run. The original workflow has [saved execution evidence](../tests/RESULTS.md#verified-from-saved-local-n8n-executions) and [author-reported manual branch results](../tests/RESULTS.md#earlier-manual-runs-reported-by-the-project-author). The cloud-imported copy has not run against live Google services.
 - **Automatic end-to-end execution:** not verified. Inactive test runs do not prove unattended Gmail polling. Publishing or activating any workflow is outside this runbook.
 
 ## Isolate the test environment
