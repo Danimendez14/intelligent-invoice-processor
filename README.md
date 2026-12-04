@@ -2,6 +2,14 @@
 
 A local n8n workflow that turns invoice PDFs into structured records. Gemini extracts the fields; JavaScript checks the dates, currency format, numeric types, and invoice arithmetic before the workflow routes each record to Google Sheets or Google Drive.
 
+## 60-second demo
+
+[![Watch the 60-second Intelligent Invoice Processor demo](media/teaser-cover.jpg)](media/intelligent-invoice-processor-60s.mp4)
+
+[Watch the demo (1:00)](media/intelligent-invoice-processor-60s.mp4) · [Full screen walkthrough (1:39)](media/intelligent-invoice-processor-demo.mp4)
+
+Recorded from saved n8n executions with fictional invoice data. Automatic Gmail polling was not tested.
+
 **Status:** Portfolio edition. The workflow is intentionally unpublished. The repository separates checks that can run offline from live Google integration tests and the fully automatic Gmail-to-Drive-to-Sheets run.
 
 ## What the workflow does

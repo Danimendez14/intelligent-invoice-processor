@@ -1,6 +1,8 @@
 # Demo media
 
-**[Watch the 1:39 product demo](intelligent-invoice-processor-demo.mp4).** The video combines a real Windows recording of the n8n interface with redacted stills from saved executions. English captions explain each step. The footage shows fictional test data and saved results, not a fresh automatic run; Gmail polling remains untested.
+**[Watch the 60-second product teaser](intelligent-invoice-processor-60s.mp4).** The short cut introduces Gmail intake, Gemini extraction, JavaScript validation, Drive storage, Sheets logging, and duplicate routing using recorded n8n footage and redacted test results.
+
+**[Watch the full 1:39 screen walkthrough](intelligent-invoice-processor-demo.mp4).** The video combines a real Windows recording of the n8n interface with redacted stills from saved executions. English captions explain each step. The footage shows fictional test data and saved results, not a fresh automatic run; Gmail polling remains untested.
 
 The **2:02 captioned walkthrough** is assembled from eight authentic, redacted screenshots of the original n8n editor and saved executions. It is not live footage of a new run. The Drive and Sheets screens show saved n8n node outputs, not direct Google Drive or Google Sheets UI.
 
