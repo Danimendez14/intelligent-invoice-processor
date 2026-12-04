@@ -85,4 +85,6 @@ The workflow does not approve payments, post journal entries, or replace human r
 - Additional improvements: normalize supplier names, handle multiple PDFs per message, add retry/backoff and structured error logs, support tax/discount/rounding variants, and add human review for low-confidence extractions.
 - Keep the imported workflow unpublished until testing and explicit authorization to publish. Never commit credential files, real invoice contents, execution exports, or raw recordings. A Drive link does not change Drive permissions.
 
-**License recommendation:** MIT for the original workflow, scripts, and documentation, subject to the owner's approval. This repository draft does not grant a license to third-party services or their assets. See [GitHub's licensing guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+## License
+
+The original workflow, scripts, and documentation are available under the [MIT License](LICENSE). Third-party services, trademarks, and assets remain subject to their respective terms.
